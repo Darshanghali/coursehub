@@ -52,7 +52,7 @@ cd Client-Admin && npm install && npm run dev
 1. Push this folder to GitHub.
 2. Create a MongoDB Atlas database and configure its network access.
 3. Deploy `server` to Render using the supplied `render.yaml`. Set `DB_CONNECT`, `SECRET`, all Cloudinary variables, and `CLIENT_ORIGINS` there.
-4. Deploy `Client-user` and `Client-Admin` as separate Vercel projects. Use `npm run build`, publish `dist`, and set `VITE_API_URL` to the Render API URL in each project.
+4. Deploy `Client-user` and `Client-Admin` as separate Vercel projects. Use `npm run build`, publish `dist`, and set `VITE_API_URL` to the Render API URL in each project. Set `VITE_ADMIN_PORTAL_URL` in the learner project to the deployed Admin Portal URL.
 5. Add the two Vercel URLs to the API's comma-separated `CLIENT_ORIGINS`, then redeploy the API.
 
 Never commit `.env` files or credentials.
