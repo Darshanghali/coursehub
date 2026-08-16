@@ -6,6 +6,6 @@ export const userLoggedInState = selector({
   get: ({ get }) => {
     const user = get(userState);
     
-    return user.isLoading;
+    return user.isLoggedIn;
   },
 });

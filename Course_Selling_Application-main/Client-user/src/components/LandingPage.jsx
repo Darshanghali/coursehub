@@ -1,35 +1,11 @@
-import { ArrowForward, SchoolOutlined, SpaceDashboardOutlined } from "@mui/icons-material";
-import { Box, Button, Chip, Grid, Paper, Stack, Typography } from "@mui/material";
+import { ArrowForward, LockOutlined, MenuBookOutlined, SchoolOutlined, WorkspacePremiumOutlined } from "@mui/icons-material";
+import { Box, Button, Container, Grid, Paper, Stack, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 
-const adminPortalUrl = import.meta.env.VITE_ADMIN_PORTAL_URL || "http://localhost:5174";
-
-function LandingPage() {
-  const navigate = useNavigate();
-  return <Box sx={{ maxWidth: 1180, mx: "auto", px: { xs: 2.5, md: 5 }, py: { xs: 7, md: 11 }, color: "white" }}>
-    <Grid container spacing={6} alignItems="center">
-      <Grid item xs={12} md={6}>
-        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45 }}>
-          <Chip label="COURSEHUB LEARNING PLATFORM" sx={{ color: "#ddd6fe", bgcolor: "rgba(124,58,237,.18)", fontWeight: 700, letterSpacing: 1, mb: 2.5 }} />
-          <Typography component="h1" sx={{ fontSize: { xs: "2.75rem", md: "4.25rem" }, fontWeight: 800, lineHeight: 1.04, letterSpacing: "-.05em" }}>Learn your way.<br /><Box component="span" sx={{ color: "#a78bfa" }}>Manage with ease.</Box></Typography>
-          <Typography sx={{ mt: 2.5, maxWidth: 520, color: "#cbd5e1", fontSize: "1.1rem", lineHeight: 1.7 }}>Choose your portal to continue. Learners can explore and access their courses; administrators can manage the CourseHub catalogue.</Typography>
-        </motion.div>
-      </Grid>
-      <Grid item xs={12} md={6}>
-        <Stack spacing={2.25}>
-          <Paper component={motion.div} whileHover={{ y: -4 }} elevation={0} sx={{ p: { xs: 2.5, md: 3 }, borderRadius: 4, bgcolor: "rgba(255,255,255,.98)", color: "#172033" }}>
-            <Stack direction="row" spacing={2} alignItems="center"><Box sx={{ p: 1.25, borderRadius: 3, bgcolor: "#ede9fe", color: "#6d28d9", display: "grid", placeItems: "center" }}><SchoolOutlined /></Box><Box><Typography variant="h6" fontWeight={800}>I’m a learner</Typography><Typography variant="body2" color="text.secondary">Browse, purchase, and continue learning.</Typography></Box></Stack>
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25} sx={{ mt: 2.5 }}><Button variant="contained" endIcon={<ArrowForward />} onClick={() => navigate("/login")}>Learner sign in</Button><Button variant="outlined" onClick={() => navigate("/register")}>Create account</Button></Stack>
-          </Paper>
-          <Paper component={motion.div} whileHover={{ y: -4 }} elevation={0} sx={{ p: { xs: 2.5, md: 3 }, borderRadius: 4, bgcolor: "rgba(30,41,59,.84)", color: "white", border: "1px solid rgba(255,255,255,.14)" }}>
-            <Stack direction="row" spacing={2} alignItems="center"><Box sx={{ p: 1.25, borderRadius: 3, bgcolor: "rgba(167,139,250,.18)", color: "#c4b5fd", display: "grid", placeItems: "center" }}><SpaceDashboardOutlined /></Box><Box><Typography variant="h6" fontWeight={800}>I’m an administrator</Typography><Typography variant="body2" sx={{ color: "#cbd5e1" }}>Create and maintain courses in the admin portal.</Typography></Box></Stack>
-            <Button sx={{ mt: 2.5 }} color="secondary" variant="contained" endIcon={<ArrowForward />} onClick={() => window.location.assign(adminPortalUrl)}>Admin sign in</Button>
-          </Paper>
-        </Stack>
-      </Grid>
-    </Grid>
-  </Box>;
-}
-
-export default LandingPage;
+const features = [[<SchoolOutlined />, "Learn at Your Own Pace", "Study whenever and wherever it works for you."], [<MenuBookOutlined />, "Quality Course Content", "Discover practical courses built for real progress."], [<LockOutlined />, "Secure Learning", "Your account and learning access stay protected."], [<WorkspacePremiumOutlined />, "Earn Certificates", "Celebrate your achievements with course certificates."]];
+export default function LandingPage() { const navigate = useNavigate(); return <>
+  <section className="home-hero"><Container maxWidth="lg"><Grid container spacing={6} alignItems="center"><Grid item xs={12} md={7}><Typography className="eyebrow">THE SMART WAY TO KEEP GROWING</Typography><Typography component="h1" className="hero-title">Learn. Build.<br /><span>Grow.</span></Typography><Typography className="hero-copy">Discover courses, develop new skills, and learn at your own pace with CourseHub.</Typography><Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} mt={4}><Button size="large" variant="contained" endIcon={<ArrowForward />} onClick={() => navigate("/courses")}>Explore Courses</Button><Button size="large" variant="outlined" color="inherit" onClick={() => navigate("/register")}>Get Started</Button></Stack></Grid><Grid item xs={12} md={5}><Paper elevation={0} className="hero-stat"><Typography variant="h4" fontWeight={800}>Your next skill<br />starts here.</Typography><Box className="stat-row"><b>01</b><span>Discover a course</span></Box><Box className="stat-row"><b>02</b><span>Learn at your pace</span></Box><Box className="stat-row"><b>03</b><span>Earn your certificate</span></Box></Paper></Grid></Grid></Container></section>
+  <Container maxWidth="lg" className="page-section"><Typography className="section-kicker">WHY COURSEHUB</Typography><Typography variant="h4" fontWeight={800} mb={4}>Everything you need to keep learning.</Typography><Grid container spacing={2.5}>{features.map(([icon, title, body]) => <Grid item xs={12} sm={6} md={3} key={title}><Paper className="feature-card" elevation={0}><Box className="portal-icon">{icon}</Box><Typography fontWeight={800} mt={2}>{title}</Typography><Typography variant="body2" color="text.secondary" mt={1}>{body}</Typography></Paper></Grid>)}</Grid></Container>
+  <section id="about" className="how-section"><Container maxWidth="lg"><Typography className="section-kicker">HOW IT WORKS</Typography><Typography variant="h4" fontWeight={800}>From curiosity to certification.</Typography><Grid container spacing={2} mt={2}>{["Discover a Course", "Purchase", "Start Learning", "Get Certified"].map((step, index) => <Grid item xs={6} md={3} key={step}><Typography color="primary" fontWeight={800}>0{index + 1}</Typography><Typography fontWeight={700}>{step}</Typography></Grid>)}</Grid></Container></section>
+  <Container maxWidth="lg" className="page-section"><Grid container spacing={3}><Grid item xs={12} md={6}><Paper className="audience-card" elevation={0}><Typography variant="h5" fontWeight={800}>For Learners</Typography><Typography color="text.secondary" mt={1}>Browse, purchase, and access courses built to help you move forward.</Typography><Button sx={{ mt: 2 }} onClick={() => navigate("/courses")}>Browse courses</Button></Paper></Grid><Grid item xs={12} md={6}><Paper className="audience-card dark" elevation={0}><Typography variant="h5" fontWeight={800}>For Instructors</Typography><Typography mt={1}>Create, manage, and publish quality learning experiences for your students.</Typography><Button color="secondary" sx={{ mt: 2 }} onClick={() => navigate("/login")}>Open admin portal</Button></Paper></Grid></Grid></Container>
+  </>; }
